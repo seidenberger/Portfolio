@@ -100,8 +100,7 @@ updateTexts() {
 }
 
 private checkRequiredFields(ngForm: NgForm): boolean {
-
-
+  
     const fieldsValid = this.validateRequiredFields();
   if (!fieldsValid) {
     this.markFormAsTouched(ngForm);
@@ -111,24 +110,23 @@ private checkRequiredFields(ngForm: NgForm): boolean {
 }
 
 private validateRequiredFields(): boolean {
-  // this.checkEmail();
-
   const nameValid = this.validateName();
   const messageValid = this.validateMessage();
   const privacyValid = this.validatePrivacy();
-  // const emailValid = !this.showEmailError;
-const emailValid = this.checkEmail();
+  const emailValid = this.checkEmail();
   return nameValid && messageValid && privacyValid && emailValid;
 }
 
+checkMinLength(value: string, min: number = 2): boolean {
+  return value.trim().length >= min;
+}
+
+checkWhitespace(value: string): boolean {
+  return /\s/.test(value);
+}
+
 private validateName(): boolean {
-  // if (!this.contactData.name.trim()) {
-  //   this.showNameError = true;
-  //   return false;
-  // }
-
-  // return true;
-
+  
     const valid =
     this.checkMinLength(this.contactData.name) &&
     !this.checkWhitespace(this.contactData.name);
@@ -140,15 +138,6 @@ private validateName(): boolean {
 }
 
 private validateMessage(): boolean {
-  // const message = this.contactData.message.trim();
-
-  // if (message.length < 2) {
-  //   this.showMessageError = true;
-  //   return false;
-  // }
-
-  // this.showMessageError = false;
-  // return true;
     const valid = this.checkMinLength(this.contactData.message);
 
   this.messageIsValid = valid;
@@ -227,19 +216,6 @@ private resetErrors(): void {
   this.emailIsValide = false;
 }
 
-// checkNameWhitespace(): void {
-//   this.showNameError = !this.contactData.name.trim();
-//   this.nameIsValide = !this.showNameError; 
-// }
-
-checkMinLength(value: string, min: number = 2): boolean {
-  return value.trim().length >= min;
-}
-
-checkWhitespace(value: string): boolean {
-  return /\s/.test(value);
-}
-
 checkName(): void {
   const name = this.contactData.name;
 
@@ -251,9 +227,6 @@ checkName(): void {
 }
 
 checkMessage(): void {
-  // const message = this.contactData.message.trim();
-  // this.showMessageError = message.length < 2;
-  //   this.messageIsValid = message.length >= 2;
     const message = this.contactData.message;
   this.messageIsValid = this.checkMinLength(message, 2);
   this.showMessageError = !this.messageIsValid;
@@ -292,7 +265,6 @@ onSubmit(ngForm: NgForm) {
           this.mailSendError = false;
         }, 5000);
 
-        console.error('Fehler beim Senden der E-Mail:', );
       }
     });
 
