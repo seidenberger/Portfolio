@@ -24,6 +24,7 @@ section {
       width: 748px;
       left: -300px;
       position: absolute;
+      filter: blur(20px);
     }
   }
   .description {
@@ -136,7 +137,7 @@ main {
 .live:hover {
   transition: all 0.2s ease;
   background-color: $green;
-  border: $green;
+  border: none;
 }
 
 .github {
@@ -164,8 +165,6 @@ main {
 }
 
 @media (max-width: 1200px) {
-  section {
-  }
   .container_project {
     flex-direction: column;
   }

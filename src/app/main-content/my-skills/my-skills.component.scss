@@ -18,13 +18,14 @@ section {
     "shadows"
     "icon"
     " container_butten";
-  justify-content: start;
+  justify-content: space-between;
 }
 
 .icons {
   @include max_Width();
   @include layers(2);
   grid-area: icon;
+  justify-self: start;
   .grid-container {
     display: grid;
     grid-template-columns: auto auto;
@@ -212,6 +213,7 @@ a:hover {
     height: 951px;
     width: 428px;
     position: absolute;
+    filter: blur(60px);
   }
 }
 
@@ -250,9 +252,9 @@ a:hover {
   section {
     display: grid;
     grid-template-areas:
-      "icon icon container_header"
-      "icon icon head_text"
-      "icon icon container_butten";
+      "icon container_header"
+      "icon  head_text"
+      "icon container_butten";
     padding: 100px 0 0 0;
   }
 
