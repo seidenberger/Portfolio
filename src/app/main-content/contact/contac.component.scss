@@ -1,0 +1,315 @@
+@import "./../../../styles.scss";
+@import "./../../../scss/layers.scss";
+@import "./../../../scss/mixin.scss";
+@import "./../../../scss/media.scss";
+
+$form-gap: 20px;
+
+section {
+  @include fontH(
+    $font_size: $f_body_8,
+    $font_weight: $f_w_small,
+    $f_media: $f_body_8
+  );
+  @include gridCandRows(auto auto);
+  main {
+    display: flex;
+    justify-content: center;
+    .container_write_to {
+      @include padding();
+      @include layers(1);
+      max-width: 1440px;
+    }
+  }
+}
+
+.grid-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 10px;
+  position: relative;
+}
+.container_img_shadows {
+  @include layers(0);
+  img {
+    height: 747px;
+    width: 902px;
+    left: -312px;
+    filter: blur(10px);
+  }
+}
+
+header {
+  scroll-margin-top: 5rem;
+  margin-top: 100px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  .line {
+    @include line($backc: $purple);
+    // max-width: 500px;
+
+    max-width: 40%;
+    grid-area: head;
+  }
+  span {
+    @include fontH($f_media_small: $f_body_2);
+    grid-area: head;
+  }
+}
+
+.required {
+  color: $red;
+  display: flex;
+  justify-content: center;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+}
+
+.write_to {
+  display: flex;
+  .text {
+    padding: 0 10px 0 0;
+    width: 100%;
+    grid-area: text;
+    h3 {
+      @include fontH($font_size: $f_body_2, $f_media: $f_body_5);
+    }
+  }
+  .container_input {
+    width: 100%;
+    grid-area: input;
+  }
+}
+
+.input {
+  width: 100%;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    font-family: inherit;
+  }
+}
+
+.input_box {
+  @include CustomBtn($border_c: $purple, $padding: 10px 15px);
+
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  border-style: solid;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  @include CustomBtn($backc: $blue, $border_c: $purple, $padding: 10px 15px);
+  color: $white;
+  box-sizing: border-box;
+  resize: none;
+  overflow: hidden;
+  max-width: 617px;
+  min-width: 100px;
+  outline: none;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  font-family: "Poppins";
+}
+
+.img_required {
+  right: 10px;
+  top: 40%;
+  border: none;
+  border-radius: 50%;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+select::placeholder,
+textarea::placeholder {
+  color: $white;
+  opacity: 1;
+}
+
+input[type="submit"] {
+  color: white;
+  @include CustomBtn($backc: $grey, $border_c: $grey, $padding: 10px 15px);
+  width: auto;
+  @include fontH(
+    $font_size: $f_body_5,
+    $font_weight: $f_w_small,
+    $f_media: $f_body_3
+  );
+}
+
+.input_box.error {
+  @include CustomBtn($backc: $blue, $border_c: $red, $padding: 10px 15px);
+}
+
+.input_box.success {
+  @include CustomBtn($backc: $blue, $border_c: $green, $padding: 10px 15px);
+}
+
+input[type="submit"] {
+  @include CustomBtn($backc: $purple, $border_c: $purple, $padding: 10px 15px);
+}
+
+.input_box:hover {
+  @include CustomBtn($backc: $blue, $border_c: $green, $padding: 10px 15px);
+}
+
+.input_box:focus-within {
+  @include CustomBtn($backc: $blue, $border_c: $green, $padding: 10px 15px);
+}
+
+.privacy-policy {
+  color: $purple;
+}
+
+.invisible {
+  display: none;
+}
+
+.folder_teach {
+  min-height: 30px;
+}
+
+.checkbox {
+  position: absolute;
+  opacity: 0;
+}
+
+.custom-checkbox {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.fill_1out_hint {
+  color: $red;
+}
+
+.form_butten {
+  @include dFlex($g: $form-gap);
+  padding: 16px 0;
+}
+
+.form_butten input {
+  cursor: pointer;
+}
+
+.form_butten input:disabled {
+  cursor: not-allowed;
+}
+
+.policy {
+  @include fontH(
+    $font_size: $f_body_9,
+    $font_weight: $f_w_small,
+    $f_media: $f_body_9
+  );
+  p {
+    @include fontH(
+      $font_size: $f_body_9,
+      $font_weight: $f_w_small,
+      $f_media: $f_body_9
+    );
+  }
+}
+
+.messageSend {
+  color: $green;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  gap: 8px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.contact_text {
+  width: 300px;
+}
+
+.container_box {
+  display: flex;
+  gap: 8px;
+}
+
+.container_arrow {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  margin: 32px 0;
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    border: 2px solid $white;
+    div {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+a {
+  text-decoration: none;
+}
+.hover-img {
+  content: url("/assets/icons/go_up_butten_default.svg");
+}
+
+.hover-img {
+  content: url("/assets/icons/go_up_butten_hover.svg");
+}
+
+@media (min-width: 1100px) {
+  section {
+    justify-content: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .write_to {
+    flex-direction: column;
+    grid-template-areas:
+      "head"
+      "text"
+      "input";
+  }
+
+  .container_img_shadows {
+    left: -500px;
+    top: 350px;
+  }
+}
+
+@media (max-width: 380px) {
+  .container_img_shadows {
+    left: -500px;
+    top: 400px;
+  }
+}
+
+@media (min-width: 320px) {
+  .container_img_shadows {
+    left: -700px;
+    top: 450px;
+  }
+}

@@ -1,6 +1,9 @@
 <section id="skills">
   <div class="icons">
     <div class="grid-container">
+      <div class="container_img_shadows">
+        <img src="assets/shadows/green-shadow-skills-portfolio.png" alt="" />
+      </div>
       @for (skill of skills; track skill; let i = $index) {
         <figure
           [ngClass]="skill.active ? 'active' : 'inactive'"
@@ -58,8 +61,5 @@
         >{{ buttonSkill }}
       </a>
     </div>
-  </div>
-  <div class="container_img_shadows">
-    <img src="assets/shadows/green-shadow-skills-portfolio.png" alt="" />
   </div>
 </section>

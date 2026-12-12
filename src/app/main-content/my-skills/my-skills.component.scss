@@ -14,8 +14,8 @@ section {
   @include padding($right: 0px, $left: 0px);
   display: grid;
   grid-template-areas:
-    "container_header "
     "shadows"
+    "container_header "
     "icon"
     " container_butten";
   justify-content: space-between;
@@ -28,8 +28,15 @@ section {
   justify-self: start;
   .grid-container {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: 10px auto auto;
     grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "shadows icon icon"
+      "shadows icon icon"
+      "shadows icon icon"
+      "shadows icon icon"
+      "shadows icon icon"
+      "shadows icon icon";
     .skill_img {
       width: 54px;
       height: 60px;
@@ -204,7 +211,7 @@ a:hover {
 }
 
 .container_img_shadows {
-  grid-template-areas: "shadows";
+  grid-area: shadows;
   overflow: visible;
   position: relative;
   @include layers(0);
@@ -237,8 +244,11 @@ a:hover {
 
   .icons {
     .grid-container {
-      grid-template-columns: 1fr 1fr 1fr;
-      grid-template-rows: auto auto auto auto;
+      grid-template-areas:
+        "shadows icon icon icon"
+        "shadows icon icon icon"
+        "shadows icon icon icon"
+        "shadows icon icon icon";
     }
   }
 
@@ -277,7 +287,7 @@ a:hover {
   }
 
   .container_img_shadows {
-    transform: translate(-700px, -350px);
+    transform: translate(-400px, -50px);
   }
 }
 
