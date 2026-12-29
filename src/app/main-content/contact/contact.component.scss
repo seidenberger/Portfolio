@@ -16,6 +16,7 @@ section {
     display: flex;
     justify-content: center;
     .container_write_to {
+      width: 100%;
       @include padding();
       @include layers(1);
       max-width: 1440px;
@@ -199,6 +200,18 @@ input[type="submit"] {
 
 .fill_1out_hint {
   color: $red;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 353px;
+  // min-height: 400px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.form-wrapper form {
+  width: 100%;
 }
 
 .form_butten {

@@ -137,7 +137,7 @@ main {
 .live:hover {
   transition: all 0.2s ease;
   background-color: $green;
-  border: none;
+  @include customA($bColor: $green);
 }
 
 .github {
@@ -148,6 +148,7 @@ main {
 .github:hover {
   transition: all 0.2s ease;
   background-color: $green;
+  border: $green;
 }
 
 @media (min-width: 1100px) {
